@@ -1,0 +1,36 @@
+{
+  "created_at_utc": "2026-12-20T13:25:07+00:00",
+  "raw_source_dir": "raw_dataset",
+  "dataset_dir": "E:\\Deepfake\\dataset",
+  "random_seed": 42,
+  "ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "total_valid_images": 862,
+  "total_skipped_or_corrupted": 0,
+  "removed_corrupted": false,
+  "leakage_check": {
+    "exact_hash_overlap_across_splits": 0,
+    "source_group_overlap_across_splits": 0
+  },
+  "split_counts": {
+    "train": {
+      "real": 302,
+      "fake": 301,
+      "total": 603
+    },
+    "validation": {
+      "real": 65,
+      "fake": 65,
+      "total": 130
+    },
+    "test": {
+      "real": 64,
+      "fake": 65,
+      "total": 129
+    }
+  },
+  "skipped_files_sample": []
+}

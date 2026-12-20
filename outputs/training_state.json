@@ -1,0 +1,18 @@
+{
+  "updated_at_utc": "2026-12-20T13:28:12+00:00",
+  "model_path": "models\\deepguard_mobilenetv2.keras",
+  "last_completed_epoch": 18,
+  "latest_logs": {
+    "accuracy": 0.907131016254425,
+    "auc": 0.9718102812767029,
+    "loss": 0.2134823203086853,
+    "precision": 0.9042904376983643,
+    "recall": 0.9102990031242371,
+    "val_accuracy": 0.8230769038200378,
+    "val_auc": 0.8906509280204773,
+    "val_loss": 0.5040221214294434,
+    "val_precision": 0.9038461446762085,
+    "val_recall": 0.7230769395828247,
+    "learning_rate": 9.999999747378752e-05
+  }
+}

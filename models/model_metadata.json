@@ -1,0 +1,1014 @@
+{
+  "saved_at_utc": "2026-12-20T13:28:12+00:00",
+  "model_path": "models\\deepguard_mobilenetv2.keras",
+  "class_mapping": {
+    "real": 0,
+    "fake": 1
+  },
+  "classification_threshold": 0.5,
+  "architecture": {
+    "model_name": "DeepGuardMobileNetV2",
+    "input_shape": [
+      128,
+      128,
+      3
+    ],
+    "total_params": 2422081,
+    "trainable_params": 1827457,
+    "non_trainable_params": 594624,
+    "last_conv_layer": "Conv_1",
+    "layers": [
+      {
+        "name": "input_image",
+        "type": "InputLayer",
+        "output_shape": "(None, 128, 128, 3)",
+        "params": 0
+      },
+      {
+        "name": "mobilenet_rescale",
+        "type": "Rescaling",
+        "output_shape": "(None, 128, 128, 3)",
+        "params": 0
+      },
+      {
+        "name": "Conv1",
+        "type": "Conv2D",
+        "output_shape": "(None, 64, 64, 32)",
+        "params": 864
+      },
+      {
+        "name": "bn_Conv1",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 64, 64, 32)",
+        "params": 128
+      },
+      {
+        "name": "Conv1_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 64, 64, 32)",
+        "params": 0
+      },
+      {
+        "name": "expanded_conv_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 64, 64, 32)",
+        "params": 288
+      },
+      {
+        "name": "expanded_conv_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 64, 64, 32)",
+        "params": 128
+      },
+      {
+        "name": "expanded_conv_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 64, 64, 32)",
+        "params": 0
+      },
+      {
+        "name": "expanded_conv_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 64, 64, 16)",
+        "params": 512
+      },
+      {
+        "name": "expanded_conv_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 64, 64, 16)",
+        "params": 64
+      },
+      {
+        "name": "block_1_expand",
+        "type": "Conv2D",
+        "output_shape": "(None, 64, 64, 96)",
+        "params": 1536
+      },
+      {
+        "name": "block_1_expand_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 64, 64, 96)",
+        "params": 384
+      },
+      {
+        "name": "block_1_expand_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 64, 64, 96)",
+        "params": 0
+      },
+      {
+        "name": "block_1_pad",
+        "type": "ZeroPadding2D",
+        "output_shape": "(None, 65, 65, 96)",
+        "params": 0
+      },
+      {
+        "name": "block_1_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 32, 32, 96)",
+        "params": 864
+      },
+      {
+        "name": "block_1_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 32, 32, 96)",
+        "params": 384
+      },
+      {
+        "name": "block_1_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 32, 32, 96)",
+        "params": 0
+      },
+      {
+        "name": "block_1_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 32, 32, 24)",
+        "params": 2304
+      },
+      {
+        "name": "block_1_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 32, 32, 24)",
+        "params": 96
+      },
+      {
+        "name": "block_2_expand",
+        "type": "Conv2D",
+        "output_shape": "(None, 32, 32, 144)",
+        "params": 3456
+      },
+      {
+        "name": "block_2_expand_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 32, 32, 144)",
+        "params": 576
+      },
+      {
+        "name": "block_2_expand_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 32, 32, 144)",
+        "params": 0
+      },
+      {
+        "name": "block_2_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 32, 32, 144)",
+        "params": 1296
+      },
+      {
+        "name": "block_2_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 32, 32, 144)",
+        "params": 576
+      },
+      {
+        "name": "block_2_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 32, 32, 144)",
+        "params": 0
+      },
+      {
+        "name": "block_2_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 32, 32, 24)",
+        "params": 3456
+      },
+      {
+        "name": "block_2_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 32, 32, 24)",
+        "params": 96
+      },
+      {
+        "name": "block_2_add",
+        "type": "Add",
+        "output_shape": "(None, 32, 32, 24)",
+        "params": 0
+      },
+      {
+        "name": "block_3_expand",
+        "type": "Conv2D",
+        "output_shape": "(None, 32, 32, 144)",
+        "params": 3456
+      },
+      {
+        "name": "block_3_expand_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 32, 32, 144)",
+        "params": 576
+      },
+      {
+        "name": "block_3_expand_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 32, 32, 144)",
+        "params": 0
+      },
+      {
+        "name": "block_3_pad",
+        "type": "ZeroPadding2D",
+        "output_shape": "(None, 33, 33, 144)",
+        "params": 0
+      },
+      {
+        "name": "block_3_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 16, 16, 144)",
+        "params": 1296
+      },
+      {
+        "name": "block_3_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 16, 16, 144)",
+        "params": 576
+      },
+      {
+        "name": "block_3_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 16, 16, 144)",
+        "params": 0
+      },
+      {
+        "name": "block_3_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 16, 16, 32)",
+        "params": 4608
+      },
+      {
+        "name": "block_3_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 16, 16, 32)",
+        "params": 128
+      },
+      {
+        "name": "block_4_expand",
+        "type": "Conv2D",
+        "output_shape": "(None, 16, 16, 192)",
+        "params": 6144
+      },
+      {
+        "name": "block_4_expand_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 16, 16, 192)",
+        "params": 768
+      },
+      {
+        "name": "block_4_expand_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 16, 16, 192)",
+        "params": 0
+      },
+      {
+        "name": "block_4_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 16, 16, 192)",
+        "params": 1728
+      },
+      {
+        "name": "block_4_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 16, 16, 192)",
+        "params": 768
+      },
+      {
+        "name": "block_4_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 16, 16, 192)",
+        "params": 0
+      },
+      {
+        "name": "block_4_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 16, 16, 32)",
+        "params": 6144
+      },
+      {
+        "name": "block_4_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 16, 16, 32)",
+        "params": 128
+      },
+      {
+        "name": "block_4_add",
+        "type": "Add",
+        "output_shape": "(None, 16, 16, 32)",
+        "params": 0
+      },
+      {
+        "name": "block_5_expand",
+        "type": "Conv2D",
+        "output_shape": "(None, 16, 16, 192)",
+        "params": 6144
+      },
+      {
+        "name": "block_5_expand_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 16, 16, 192)",
+        "params": 768
+      },
+      {
+        "name": "block_5_expand_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 16, 16, 192)",
+        "params": 0
+      },
+      {
+        "name": "block_5_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 16, 16, 192)",
+        "params": 1728
+      },
+      {
+        "name": "block_5_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 16, 16, 192)",
+        "params": 768
+      },
+      {
+        "name": "block_5_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 16, 16, 192)",
+        "params": 0
+      },
+      {
+        "name": "block_5_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 16, 16, 32)",
+        "params": 6144
+      },
+      {
+        "name": "block_5_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 16, 16, 32)",
+        "params": 128
+      },
+      {
+        "name": "block_5_add",
+        "type": "Add",
+        "output_shape": "(None, 16, 16, 32)",
+        "params": 0
+      },
+      {
+        "name": "block_6_expand",
+        "type": "Conv2D",
+        "output_shape": "(None, 16, 16, 192)",
+        "params": 6144
+      },
+      {
+        "name": "block_6_expand_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 16, 16, 192)",
+        "params": 768
+      },
+      {
+        "name": "block_6_expand_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 16, 16, 192)",
+        "params": 0
+      },
+      {
+        "name": "block_6_pad",
+        "type": "ZeroPadding2D",
+        "output_shape": "(None, 17, 17, 192)",
+        "params": 0
+      },
+      {
+        "name": "block_6_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 8, 8, 192)",
+        "params": 1728
+      },
+      {
+        "name": "block_6_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 192)",
+        "params": 768
+      },
+      {
+        "name": "block_6_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 8, 8, 192)",
+        "params": 0
+      },
+      {
+        "name": "block_6_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 8, 8, 64)",
+        "params": 12288
+      },
+      {
+        "name": "block_6_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 64)",
+        "params": 256
+      },
+      {
+        "name": "block_7_expand",
+        "type": "Conv2D",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 24576
+      },
+      {
+        "name": "block_7_expand_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 1536
+      },
+      {
+        "name": "block_7_expand_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 0
+      },
+      {
+        "name": "block_7_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 3456
+      },
+      {
+        "name": "block_7_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 1536
+      },
+      {
+        "name": "block_7_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 0
+      },
+      {
+        "name": "block_7_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 8, 8, 64)",
+        "params": 24576
+      },
+      {
+        "name": "block_7_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 64)",
+        "params": 256
+      },
+      {
+        "name": "block_7_add",
+        "type": "Add",
+        "output_shape": "(None, 8, 8, 64)",
+        "params": 0
+      },
+      {
+        "name": "block_8_expand",
+        "type": "Conv2D",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 24576
+      },
+      {
+        "name": "block_8_expand_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 1536
+      },
+      {
+        "name": "block_8_expand_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 0
+      },
+      {
+        "name": "block_8_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 3456
+      },
+      {
+        "name": "block_8_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 1536
+      },
+      {
+        "name": "block_8_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 0
+      },
+      {
+        "name": "block_8_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 8, 8, 64)",
+        "params": 24576
+      },
+      {
+        "name": "block_8_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 64)",
+        "params": 256
+      },
+      {
+        "name": "block_8_add",
+        "type": "Add",
+        "output_shape": "(None, 8, 8, 64)",
+        "params": 0
+      },
+      {
+        "name": "block_9_expand",
+        "type": "Conv2D",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 24576
+      },
+      {
+        "name": "block_9_expand_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 1536
+      },
+      {
+        "name": "block_9_expand_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 0
+      },
+      {
+        "name": "block_9_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 3456
+      },
+      {
+        "name": "block_9_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 1536
+      },
+      {
+        "name": "block_9_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 0
+      },
+      {
+        "name": "block_9_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 8, 8, 64)",
+        "params": 24576
+      },
+      {
+        "name": "block_9_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 64)",
+        "params": 256
+      },
+      {
+        "name": "block_9_add",
+        "type": "Add",
+        "output_shape": "(None, 8, 8, 64)",
+        "params": 0
+      },
+      {
+        "name": "block_10_expand",
+        "type": "Conv2D",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 24576
+      },
+      {
+        "name": "block_10_expand_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 1536
+      },
+      {
+        "name": "block_10_expand_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 0
+      },
+      {
+        "name": "block_10_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 3456
+      },
+      {
+        "name": "block_10_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 1536
+      },
+      {
+        "name": "block_10_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 8, 8, 384)",
+        "params": 0
+      },
+      {
+        "name": "block_10_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 8, 8, 96)",
+        "params": 36864
+      },
+      {
+        "name": "block_10_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 96)",
+        "params": 384
+      },
+      {
+        "name": "block_11_expand",
+        "type": "Conv2D",
+        "output_shape": "(None, 8, 8, 576)",
+        "params": 55296
+      },
+      {
+        "name": "block_11_expand_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 576)",
+        "params": 2304
+      },
+      {
+        "name": "block_11_expand_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 8, 8, 576)",
+        "params": 0
+      },
+      {
+        "name": "block_11_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 8, 8, 576)",
+        "params": 5184
+      },
+      {
+        "name": "block_11_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 576)",
+        "params": 2304
+      },
+      {
+        "name": "block_11_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 8, 8, 576)",
+        "params": 0
+      },
+      {
+        "name": "block_11_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 8, 8, 96)",
+        "params": 55296
+      },
+      {
+        "name": "block_11_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 96)",
+        "params": 384
+      },
+      {
+        "name": "block_11_add",
+        "type": "Add",
+        "output_shape": "(None, 8, 8, 96)",
+        "params": 0
+      },
+      {
+        "name": "block_12_expand",
+        "type": "Conv2D",
+        "output_shape": "(None, 8, 8, 576)",
+        "params": 55296
+      },
+      {
+        "name": "block_12_expand_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 576)",
+        "params": 2304
+      },
+      {
+        "name": "block_12_expand_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 8, 8, 576)",
+        "params": 0
+      },
+      {
+        "name": "block_12_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 8, 8, 576)",
+        "params": 5184
+      },
+      {
+        "name": "block_12_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 576)",
+        "params": 2304
+      },
+      {
+        "name": "block_12_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 8, 8, 576)",
+        "params": 0
+      },
+      {
+        "name": "block_12_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 8, 8, 96)",
+        "params": 55296
+      },
+      {
+        "name": "block_12_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 96)",
+        "params": 384
+      },
+      {
+        "name": "block_12_add",
+        "type": "Add",
+        "output_shape": "(None, 8, 8, 96)",
+        "params": 0
+      },
+      {
+        "name": "block_13_expand",
+        "type": "Conv2D",
+        "output_shape": "(None, 8, 8, 576)",
+        "params": 55296
+      },
+      {
+        "name": "block_13_expand_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 8, 8, 576)",
+        "params": 2304
+      },
+      {
+        "name": "block_13_expand_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 8, 8, 576)",
+        "params": 0
+      },
+      {
+        "name": "block_13_pad",
+        "type": "ZeroPadding2D",
+        "output_shape": "(None, 9, 9, 576)",
+        "params": 0
+      },
+      {
+        "name": "block_13_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 4, 4, 576)",
+        "params": 5184
+      },
+      {
+        "name": "block_13_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 4, 4, 576)",
+        "params": 2304
+      },
+      {
+        "name": "block_13_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 4, 4, 576)",
+        "params": 0
+      },
+      {
+        "name": "block_13_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 4, 4, 160)",
+        "params": 92160
+      },
+      {
+        "name": "block_13_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 4, 4, 160)",
+        "params": 640
+      },
+      {
+        "name": "block_14_expand",
+        "type": "Conv2D",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 153600
+      },
+      {
+        "name": "block_14_expand_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 3840
+      },
+      {
+        "name": "block_14_expand_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 0
+      },
+      {
+        "name": "block_14_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 8640
+      },
+      {
+        "name": "block_14_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 3840
+      },
+      {
+        "name": "block_14_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 0
+      },
+      {
+        "name": "block_14_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 4, 4, 160)",
+        "params": 153600
+      },
+      {
+        "name": "block_14_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 4, 4, 160)",
+        "params": 640
+      },
+      {
+        "name": "block_14_add",
+        "type": "Add",
+        "output_shape": "(None, 4, 4, 160)",
+        "params": 0
+      },
+      {
+        "name": "block_15_expand",
+        "type": "Conv2D",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 153600
+      },
+      {
+        "name": "block_15_expand_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 3840
+      },
+      {
+        "name": "block_15_expand_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 0
+      },
+      {
+        "name": "block_15_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 8640
+      },
+      {
+        "name": "block_15_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 3840
+      },
+      {
+        "name": "block_15_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 0
+      },
+      {
+        "name": "block_15_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 4, 4, 160)",
+        "params": 153600
+      },
+      {
+        "name": "block_15_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 4, 4, 160)",
+        "params": 640
+      },
+      {
+        "name": "block_15_add",
+        "type": "Add",
+        "output_shape": "(None, 4, 4, 160)",
+        "params": 0
+      },
+      {
+        "name": "block_16_expand",
+        "type": "Conv2D",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 153600
+      },
+      {
+        "name": "block_16_expand_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 3840
+      },
+      {
+        "name": "block_16_expand_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 0
+      },
+      {
+        "name": "block_16_depthwise",
+        "type": "DepthwiseConv2D",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 8640
+      },
+      {
+        "name": "block_16_depthwise_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 3840
+      },
+      {
+        "name": "block_16_depthwise_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 4, 4, 960)",
+        "params": 0
+      },
+      {
+        "name": "block_16_project",
+        "type": "Conv2D",
+        "output_shape": "(None, 4, 4, 320)",
+        "params": 307200
+      },
+      {
+        "name": "block_16_project_BN",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 4, 4, 320)",
+        "params": 1280
+      },
+      {
+        "name": "Conv_1",
+        "type": "Conv2D",
+        "output_shape": "(None, 4, 4, 1280)",
+        "params": 409600
+      },
+      {
+        "name": "Conv_1_bn",
+        "type": "BatchNormalization",
+        "output_shape": "(None, 4, 4, 1280)",
+        "params": 5120
+      },
+      {
+        "name": "out_relu",
+        "type": "ReLU",
+        "output_shape": "(None, 4, 4, 1280)",
+        "params": 0
+      },
+      {
+        "name": "global_avg_pool",
+        "type": "GlobalAveragePooling2D",
+        "output_shape": "(None, 1280)",
+        "params": 0
+      },
+      {
+        "name": "dropout_head1",
+        "type": "Dropout",
+        "output_shape": "(None, 1280)",
+        "params": 0
+      },
+      {
+        "name": "dense_features",
+        "type": "Dense",
+        "output_shape": "(None, 128)",
+        "params": 163968
+      },
+      {
+        "name": "dropout_head2",
+        "type": "Dropout",
+        "output_shape": "(None, 128)",
+        "params": 0
+      },
+      {
+        "name": "output_fake_prob",
+        "type": "Dense",
+        "output_shape": "(None, 1)",
+        "params": 129
+      }
+    ]
+  },
+  "training_completed_at_utc": "2026-12-20T13:28:12+00:00",
+  "compute_runtime": {
+    "device_type": "CPU",
+    "gpu_count": 0,
+    "gpu_names": [],
+    "cpu_count": 1,
+    "memory_growth_enabled": [],
+    "tensorflow_version": "2.21.0"
+  },
+  "hyperparameters": {
+    "architecture": "mobilenetv2",
+    "epochs_completed": 18,
+    "fine_tune_epochs": 8,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "image_size": 128,
+    "augment_train": false,
+    "use_class_weights": true,
+    "class_weights": {
+      "0": 0.9983,
+      "1": 1.0017
+    },
+    "seed": 42
+  },
+  "dataset_sizes": {
+    "train": 603,
+    "validation": 130,
+    "test": 129
+  },
+  "best_val_loss": 0.4328506886959076,
+  "best_val_accuracy": 0.8230769038200378
+}

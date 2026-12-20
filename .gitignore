@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Datasets (never commit raw or split image datasets)
+raw_dataset/
+dataset/train/real/*
+dataset/train/fake/*
+dataset/validation/real/*
+dataset/validation/fake/*
+dataset/test/real/*
+dataset/test/fake/*
+!dataset/**/.gitkeep
+
+# Note: Trained models (~29 MB) and evaluation outputs (~0.4 MB) are tracked
+# so Streamlit Community Cloud can run live inference immediately.
+models/*.h5
+models/*.weights.h5
+!models/.gitkeep
+!outputs/.gitkeep
+
+# Secrets / Kaggle credentials
+kaggle.json
+.env

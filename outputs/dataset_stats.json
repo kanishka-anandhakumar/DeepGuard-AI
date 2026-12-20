@@ -1,0 +1,33 @@
+{
+  "generated_at_utc": "2026-12-20T13:27:00+00:00",
+  "dataset_dir": "E:\\Deepfake\\dataset",
+  "is_ready": true,
+  "status_message": "Dataset ready with 862 images across train/validation/test splits.",
+  "total_images": 862,
+  "splits": {
+    "train": {
+      "real": 302,
+      "fake": 301,
+      "total": 603
+    },
+    "validation": {
+      "real": 65,
+      "fake": 65,
+      "total": 130
+    },
+    "test": {
+      "real": 64,
+      "fake": 65,
+      "total": 129
+    }
+  },
+  "train_class_weights": {
+    "real (0)": 0.9983,
+    "fake (1)": 1.0017
+  },
+  "train_imbalance_ratio": 1.003,
+  "class_mapping": {
+    "real": 0,
+    "fake": 1
+  }
+}
